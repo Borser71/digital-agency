@@ -689,21 +689,21 @@
         // ============================================================
         // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
         // ============================================================
-        function addMessageToUI(role, content) {
+                function addMessageToUI(role, content) {
             const div = document.createElement('div');
             div.className = `message ${role}`;
             
-            // Простейший парсер для форматирования кода
+            // Простейший парсер для форматирования кода и жирного шрифта
             let formattedContent = content
                 .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
                 .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>') // <--- ДОБАВИЛИ ЭТУ СТРОКУ ДЛЯ ЖИРНОГО ШРИФТА
                 .replace(/\n/g, '<br>');
 
             div.innerHTML = formattedContent;
             messagesDiv.appendChild(div);
             messagesDiv.scrollTop = messagesDiv.scrollHeight;
         }
-
         function fileToBase64(file) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
