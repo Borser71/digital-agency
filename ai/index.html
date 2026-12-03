@@ -617,16 +617,20 @@
                 sendBtn.disabled = true;
                 sendBtn.textContent = '⏳ Файл...';
                 
-                try {
+                            try {
                     const base64 = await fileToBase64(selectedFile);
-                    const formData = new URLSearchParams();
+                    
+                    // Используем FormData для отправки файла
+                    const formData = new FormData();
                     formData.append('action', 'uploadFile');
                     formData.append('token', authToken);
                     formData.append('fileName', selectedFile.name);
                     formData.append('fileData', base64);
 
-                    const uploadRes = await fetch(`${SCRIPT_URL}?${formData.toString()}`, {
-                        method: 'POST'
+                    // Отправляем как POST запрос
+                    const uploadRes = await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        body: formData
                     });
                     const uploadData = await uploadRes.json();
 
@@ -637,7 +641,7 @@
                     }
                 } catch (err) {
                     alert('Ошибка файла: ' + err);
-                }
+                }                  
                 
                 // Сбрасываем файл
                 selectedFile = null;
