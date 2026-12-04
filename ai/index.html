@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Платформа для нейросети BS</title>
@@ -109,7 +108,7 @@
     </div>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwCt88RsiC6pKdR5WrD_80D0ydCf7GZBz_Xijt4LCU-nroMi_d_Sa4WjOyOPi8CAKNAUw/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyDuRUN0kUDk_SshZVpTzqbECW72jp_h0KMsuOb5GFtvLszU8KiFRJhyTQIF4dxlR1AuA/exec';
         
         let authToken = localStorage.getItem('bs_ai_token') || '';
         let currentChat = '';
@@ -265,23 +264,15 @@
             }
         }
 
-                function addMessageToUI(role, content) {
+        function addMessageToUI(role, content) {
             const div = document.createElement('div');
             div.className = `message ${role}`;
-            
-            // Если библиотека marked загрузилась, используем её для красивого Markdown
-            if (typeof marked !== 'undefined') {
-                div.innerHTML = marked.parse(content);
-            } else {
-                // Если нет (например, нет интернета), используем старый простой вариант
-                let formattedContent = content
-                    .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
-                    .replace(/`([^`]+)`/g, '<code>$1</code>')
-                    .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
-                    .replace(/\n/g, '<br>');
-                div.innerHTML = formattedContent;
-            }
-
+            let formattedContent = content
+                .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+                .replace(/\n/g, '<br>');
+            div.innerHTML = formattedContent;
             messagesDiv.appendChild(div);
             messagesDiv.scrollTop = messagesDiv.scrollHeight;
         }
