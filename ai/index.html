@@ -86,9 +86,9 @@
             <div class="chat-header">
                 <h3 id="currentChatName">Выберите чат</h3>
                 <select class="model-select" id="modelSelect">
-                    <option value="deepseek">DeepSeek (код и логика)</option>
-                    <option value="openai">OpenAI (текст и картинки)</option>
-                    <option value="moonshot">MoonshotAI (ai-агенты)</option>
+                    <option value="deepseek">DeepSeek (Для кода)</option>
+                    <option value="openai">OpenAI (Для картинок и PDF)</option>
+                    <option value="moonshot">MoonshotAI (Для AI-агентов)</option>
                 </select>
             </div>
 
@@ -108,7 +108,7 @@
     </div>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwCt88RsiC6pKdR5WrD_80D0ydCf7GZBz_Xijt4LCU-nroMi_d_Sa4WjOyOPi8CAKNAUw/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxwdNoYdpgfeJD858r_AR6swJK1tzOkC7HdARs6ZUq87ibFnkxVubBKoOLUYRNDSybIaA/exec';
         
         let authToken = localStorage.getItem('bs_ai_token') || '';
         let currentChat = '';
